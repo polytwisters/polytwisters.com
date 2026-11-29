@@ -54,6 +54,10 @@ float square(float x) {
   return x * x;
 }
 
+float cube(float x) {
+  return x * x * x;
+}
+
 float squaredLength(vec2 x) {
   return dot(x, x);
 }
@@ -170,7 +174,7 @@ vec3 Pipe_normal(Pipe pipe, vec3 p) {
   return normalize(Pipe_scalar_field_gradient(pipe, p));
 }
 
-Interval intersectRayPipe(Ray ray, Pipe pipe) {
+vec3 rayPipeCoeffs(Ray ray, Pipe pipe) {
   float a = pipe.p.x;
   float b = pipe.p.y;
   float c = pipe.p.z;
@@ -190,6 +194,15 @@ Interval intersectRayPipe(Ray ray, Pipe pipe) {
   float A = a*a*x_d*x_d + a*a*y_d*y_d + 2.0*a*c*x_d*z_d + b*b*x_d*x_d + b*b*y_d*y_d + 2.0*b*c*y_d*z_d + c*c*z_d*z_d ;
   float B = 2.0*a*a*x_d*x_o + 2.0*a*a*y_d*y_o + 2.0*a*c*w*y_d + 2.0*a*c*x_d*z_o + 2.0*a*c*x_o*z_d + 2.0*b*b*x_d*x_o + 2.0*b*b*y_d*y_o - 2.0*b*c*w*x_d + 2.0*b*c*y_d*z_o + 2.0*b*c*y_o*z_d + 2.0*c*c*z_d*z_o ;
   float C = a*a*x_o*x_o + a*a*y_o*y_o + 2.0*a*c*w*y_o + 2.0*a*c*x_o*z_o + b*b*x_o*x_o + b*b*y_o*y_o - 2.0*b*c*w*x_o + 2.0*b*c*y_o*z_o + c*c*w*w + c*c*z_o*z_o - 1.0 ;
+
+  return vec3(A, B, C);
+}
+
+Interval intersectRayPipe(Ray ray, Pipe pipe) {
+  vec3 abc = rayPipeCoeffs(ray, pipe);
+  float A = abc.x;
+  float B = abc.y;
+  float C = abc.z;
 
   float discriminant = B * B - 4.0 * A * C;
   if (discriminant < 0.0) {
@@ -396,40 +409,85 @@ Intersection rayCastTwister(Ray ray, int twisterIndex, Intersection bestIntersec
   return result;
 }
 
-// Distance estimation to a torus section (intersection of two pipes).
-// https://iquilezles.org/articles/distance/
-float torusSDF(Pipe pipe1, Pipe pipe2, vec3 point) {
-  float f1 = Pipe_scalar_field(pipe1, point);
-  float f2 = Pipe_scalar_field(pipe2, point);
-  vec3 df1 = Pipe_scalar_field_gradient(pipe1, point);
-  vec3 df2 = Pipe_scalar_field_gradient(pipe2, point);
-  float f = f1 * f1 + f2 * f2;
-  vec3 df = 2.0 * (df1 * f1 + df2 * f2);
-  return f / length(df);
+vec3 cubicRoots(vec4 coeffs) {
+  float a = coeffs.x;
+  float b = coeffs.y;
+  float c = coeffs.z;
+  float d = coeffs.w;
+  // Change of variables to t = x + b/(3a), giving depressed cubic t^3 + pt + q = 0. Coeffs:
+  float t_offset = b / (3.0 * a);
+  float p = (3.0 * a * c - b * b) / (3.0 * a * a);
+  float q = (2.0 * cube(b) - 9.0 * a * b * c + 27.0 * a * a * d) / (27.0 * cube(a));
+  float discriminant = q*q/4.0 + p*p*p/27.0;
+  if (discriminant > 0.0) {
+    // Single real root.
+    float tmp2 = sqrt(discriminant);
+    float tmp1 = -q / 2.0;
+    float u1 = tmp1 + tmp2;
+    float u2 = tmp1 - tmp2;
+    float t = pow(u1, 1.0/3.0) + pow(u2, 1.0/3.0);
+    return vec3(t - t_offset, -1.0, -1.0);
+  }
+  // Three real roots.
+  vec3 i = vec3(0.0, 1.0, 2.0) * (4.0 * asin(1.0) / 3.0);
+  vec3 t = 2.0 * sqrt(-p / 3.0) * cos(acos((3.0 * q) / (2.0 * p) * sqrt(-3.0 / p)) / 3.0 - i);
+  return t - t_offset;
 }
 
-bool rayMarchTorus(Pipe pipe1, Pipe pipe2, Ray ray, float maxDistance, out vec3 point) {
-  float t = 0.0;
-  for (int i = 0; i < 60; i++) {
-    point = Ray_at(ray, t);
-    float d = torusSDF(pipe1, pipe2, point) - stripRadius;
-    if (d < stripRadius * 0.5) {
-      return true;
-    }
-    t += d;
-    if (t > 8.0 || t > maxDistance) {
-      return false;
+float torusScalarField(Pipe pipe1, Pipe pipe2, vec3 point) {
+  return square(Pipe_scalar_field(pipe1, point)) + square(Pipe_scalar_field(pipe2, point));
+}
+
+bool rayCastTorus(Pipe pipe1, Pipe pipe2, Ray ray, float tmax, out vec3 point) {
+  vec3 abc1 = rayPipeCoeffs(ray, pipe1);
+  vec3 abc2 = rayPipeCoeffs(ray, pipe2);
+  float A1 = abc1.x; float B1 = abc1.y; float C1 = abc1.z;
+  float A2 = abc2.x; float B2 = abc2.y; float C2 = abc2.z;
+  vec4 cubicCoeffs = vec4(
+    2.0 * A1 * A1 + 2.0 * A2 * A2,
+    3.0 * A1 * B1 + 3.0 * A2 * B2,
+    B1 * B1 + 2.0 * A1 * C1 + B2 * B2 + 2.0 * A2 * C2,
+    B1 * C1 + B2 * C2
+  );
+  vec3 roots = cubicRoots(cubicCoeffs);
+  float t = tmax;
+  float threshold = 1e-4;
+  bool hit = false;
+  if (0.0 < roots.x && roots.x < t) {
+    vec3 candidate = Ray_at(ray, roots.x);
+    if (torusScalarField(pipe1, pipe2, candidate) < threshold) {
+      t = roots.x;
+      point = candidate;
+      hit = true;
     }
   }
-  return false;
+  if (0.0 < roots.y && roots.y < t) {
+    vec3 candidate = Ray_at(ray, roots.y);
+    if (torusScalarField(pipe1, pipe2, candidate) < threshold) {
+      t = roots.y;
+      point = candidate;
+      hit = true;
+    }
+  }
+  if (0.0 < roots.z && roots.z < t) {
+    vec3 candidate = Ray_at(ray, roots.z);
+    if (torusScalarField(pipe1, pipe2, candidate) < threshold) {
+      t = roots.z;
+      point = candidate;
+      hit = true;
+    }
+  }
+  return hit;
 }
 
 vec4 render(Ray ray) {
+  /*
   Sphere containingSphere = Sphere(vec3(0.0), radius + stripRadius);
   Interval containingSphereInterval = intersectRaySphere(ray, containingSphere);
   if (Interval_empty(containingSphereInterval)) {
     return vec4(0.0, 0.0, 0.0, 0.0);
   }
+  */
 
   float pi = radians(180.0);
   float dotRadius = 0.04;
@@ -447,14 +505,20 @@ vec4 render(Ray ray) {
     }
     uvec2 pipeIndices = getStripPipeIndices(stripIndex);
     vec3 point;
-    bool hit = rayMarchTorus(
+    bool hit = rayCastTorus(
       getPipe(int(pipeIndices.x), crossSectionW),
       getPipe(int(pipeIndices.y), crossSectionW),
       ray,
-      intersection.t,
+      // intersection.t,
+      FAR,
       point
     );
+    /*
     if (hit && (stripsOuter != Pipe_contains(getOrthogonalPipe(int(pipeIndices.x), crossSectionW), point))) {
+      return vec4(1.0, 1.0, 1.0, 1.0);
+    }
+    */
+    if (hit) {
       return vec4(1.0, 1.0, 1.0, 1.0);
     }
   }
