@@ -409,6 +409,10 @@ Intersection rayCastTwister(Ray ray, int twisterIndex, Intersection bestIntersec
   return result;
 }
 
+float cubeRoot(float x) {
+  return sign(x) * pow(abs(x), 1.0/3.0);
+}
+
 vec3 cubicRoots(vec4 coeffs) {
   float a = coeffs.x;
   float b = coeffs.y;
@@ -419,18 +423,21 @@ vec3 cubicRoots(vec4 coeffs) {
   float p = (3.0 * a * c - b * b) / (3.0 * a * a);
   float q = (2.0 * cube(b) - 9.0 * a * b * c + 27.0 * a * a * d) / (27.0 * cube(a));
   float discriminant = q*q/4.0 + p*p*p/27.0;
-  if (discriminant > 0.0) {
+  if (discriminant >= 0.0) {
     // Single real root.
     float tmp2 = sqrt(discriminant);
     float tmp1 = -q / 2.0;
     float u1 = tmp1 + tmp2;
     float u2 = tmp1 - tmp2;
-    float t = pow(u1, 1.0/3.0) + pow(u2, 1.0/3.0);
+    float t = cubeRoot(u1) + cubeRoot(u2);
     return vec3(t - t_offset, -1.0, -1.0);
   }
   // Three real roots.
-  vec3 i = vec3(0.0, 1.0, 2.0) * (4.0 * asin(1.0) / 3.0);
-  vec3 t = 2.0 * sqrt(-p / 3.0) * cos(acos((3.0 * q) / (2.0 * p) * sqrt(-3.0 / p)) / 3.0 - i);
+  float pi = 2.0 * asin(1.0);
+  vec3 t = 2.0 * sqrt(-p / 3.0) * cos(
+    acos((3.0 * q) / (2.0 * p) * sqrt(-3.0 / p)) / 3.0
+    - vec3(0.0, 1.0, 2.0) * (2.0 * pi / 3.0)
+  );
   return t - t_offset;
 }
 
@@ -451,7 +458,7 @@ bool rayCastTorus(Pipe pipe1, Pipe pipe2, Ray ray, float tmax, out vec3 point) {
   );
   vec3 roots = cubicRoots(cubicCoeffs);
   float t = tmax;
-  float threshold = 1e-4;
+  float threshold = 1e-3;
   bool hit = false;
   if (0.0 < roots.x && roots.x < t) {
     vec3 candidate = Ray_at(ray, roots.x);
@@ -509,16 +516,10 @@ vec4 render(Ray ray) {
       getPipe(int(pipeIndices.x), crossSectionW),
       getPipe(int(pipeIndices.y), crossSectionW),
       ray,
-      // intersection.t,
-      FAR,
+      intersection.t,
       point
     );
-    /*
     if (hit && (stripsOuter != Pipe_contains(getOrthogonalPipe(int(pipeIndices.x), crossSectionW), point))) {
-      return vec4(1.0, 1.0, 1.0, 1.0);
-    }
-    */
-    if (hit) {
       return vec4(1.0, 1.0, 1.0, 1.0);
     }
   }
