@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { computed, toRef, useTemplateRef, watch, onMounted } from "vue";
+import { computed, toRef } from "vue";
 import { SymmetrySymbol, SymmetryKind } from "@/symbol";
-import * as katex from "katex";
 
 let props = defineProps<{ symmetryGroup: SymmetrySymbol }>();
 const symmetryGroup = toRef(() => props.symmetryGroup);
 
-const baseSymmetryString = computed(() =>
+const leftGroupLetter = computed(() =>
   symmetryGroup.value.kind === SymmetryKind.Dihedral
-    ? `D_{2 \\cdot ${symmetryGroup.value.n}}`
+    ? "D"
     : symmetryGroup.value.kind === SymmetryKind.Tetrahedral
       ? "T"
       : symmetryGroup.value.kind === SymmetryKind.Octahedral
@@ -16,25 +15,16 @@ const baseSymmetryString = computed(() =>
         : "I",
 );
 
-const symmetryString = computed(
-  () => `\\pm[${baseSymmetryString.value} \\times S^1]`,
+const leftGroupSubscript = computed(() =>
+  symmetryGroup.value.kind === SymmetryKind.Dihedral
+    ? "2·" + symmetryGroup.value.n.toString()
+    : "",
 );
-
-const math = useTemplateRef<HTMLElement>("math");
-
-onMounted(() => {
-  watch(
-    symmetryString,
-    () => {
-      if (math.value) {
-        katex.render(symmetryString.value, math.value);
-      }
-    },
-    { immediate: true },
-  );
-});
 </script>
 
 <template>
-  <div ref="math" class="text-sm"></div>
+  <div>
+    &pm;[{{ leftGroupLetter }}<sub>{{ leftGroupSubscript }}</sub>
+    &times; S<sup>1</sup>]
+  </div>
 </template>

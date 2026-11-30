@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "katex/dist/katex.css";
 @import "./fonts.css";
 
 @custom-variant theme-default (&:where(.theme-default, .theme-default *));
