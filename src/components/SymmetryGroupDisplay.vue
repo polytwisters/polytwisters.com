@@ -24,7 +24,7 @@ const leftGroupSubscript = computed(() =>
 
 <template>
   <div>
-    &pm;[{{ leftGroupLetter }}<sub>{{ leftGroupSubscript }}</sub>
-    &times; S<sup>1</sup>]
+    &pm;[<em>{{ leftGroupLetter }}</em
+    ><sub>{{ leftGroupSubscript }}</sub> &times; <em>S</em><sup>1</sup>]
   </div>
 </template>
