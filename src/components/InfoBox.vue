@@ -74,7 +74,7 @@ dl {
 
 dd,
 dt {
-  @apply theme-default:py-1;
+  @apply modern:py-1;
 }
 
 dt {

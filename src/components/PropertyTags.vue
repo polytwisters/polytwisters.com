@@ -20,6 +20,6 @@ defineProps<{ fields: PolytwisterFields }>();
 @import "@/style.css";
 
 .property-tag {
-  @apply text-white my-round theme-default:p-1;
+  @apply text-white my-round modern:p-1;
 }
 </style>

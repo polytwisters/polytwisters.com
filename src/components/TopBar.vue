@@ -25,7 +25,7 @@ const version = import.meta.env.PACKAGE_VERSION;
   <div class="flex flex-row items-center">
     <div class="flex flex-row gap-4 items-center">
       <h1>Polytwisters</h1>
-      <h2 class="text-(--color-text-light)">v{{ version }}</h2>
+      <h2 class="text-(--color-text-secondary)">v{{ version }}</h2>
     </div>
     <div class="flex-1 flex flex-row items-center justify-end gap-2">
       <button
@@ -33,7 +33,7 @@ const version = import.meta.env.PACKAGE_VERSION;
         @click="showSettingsModal"
       >
         <div class="material oldschool:hidden!">settings</div>
-        <img class="theme-default:hidden" src="@/assets/icons/settings.png" />
+        <img class="modern:hidden" src="@/assets/icons/settings.png" />
         <div>Settings</div>
       </button>
       <Modal :show="showingSettingsModal" @close="closeSettingsModal">
@@ -45,7 +45,7 @@ const version = import.meta.env.PACKAGE_VERSION;
         class="button cursor-pointer flex flex-row items-center gap-1"
       >
         <div class="material oldschool:hidden!">help</div>
-        <img class="theme-default:hidden" src="@/assets/icons/help.png" />
+        <img class="modern:hidden" src="@/assets/icons/help.png" />
         <div>What is this?</div>
       </button>
       <Modal :show="showingHelpModal" @close="closeHelpModal">
@@ -59,7 +59,7 @@ const version = import.meta.env.PACKAGE_VERSION;
       >
         <div>Bowers' page</div>
         <div class="text-base! material oldschool:hidden!">open_in_new</div>
-        <img class="theme-default:hidden" src="@/assets/icons/external.png" />
+        <img class="modern:hidden" src="@/assets/icons/external.png" />
       </a>
       <a
         target="_blank"
@@ -68,7 +68,7 @@ const version = import.meta.env.PACKAGE_VERSION;
       >
         <div>Source code</div>
         <div class="text-base! material oldschool:hidden!">open_in_new</div>
-        <img class="theme-default:hidden" src="@/assets/icons/external.png" />
+        <img class="modern:hidden" src="@/assets/icons/external.png" />
       </a>
     </div>
   </div>

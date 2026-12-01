@@ -15,11 +15,16 @@ watch(
   globalState.theme,
   (newValue) => {
     if (newValue === Theme.Oldschool) {
-      document.documentElement.classList.remove("theme-default");
+      document.documentElement.classList.remove("modern");
       document.documentElement.classList.add("oldschool");
     } else {
       document.documentElement.classList.remove("oldschool");
-      document.documentElement.classList.add("theme-default");
+      document.documentElement.classList.add("modern");
+      if (newValue === Theme.Light) {
+        document.documentElement.classList.add("light");
+      } else {
+        document.documentElement.classList.remove("light");
+      }
     }
   },
   { immediate: true },

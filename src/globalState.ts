@@ -109,12 +109,13 @@ export function exitExpandedView() {
 }
 
 export enum Theme {
-  Default,
+  Dark,
+  Light,
   Oldschool,
 }
 
 // Settings.
-export const theme: Ref<Theme> = ref(Theme.Default);
+export const theme: Ref<Theme> = ref(Theme.Dark);
 export const animationDuration: Ref<number> = ref(3);
 export const devMode: Ref<boolean> = ref(false);
 

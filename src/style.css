@@ -1,13 +1,13 @@
 @import "tailwindcss";
 @import "./fonts.css";
 
-@custom-variant theme-default (&:where(.theme-default, .theme-default *));
+@custom-variant modern (&:where(.modern, .modern *));
 @custom-variant oldschool (&:where(.oldschool, .oldschool *));
 
-.theme-default,
-.theme-default * {
+.modern,
+.modern * {
   --color-text: var(--color-slate-100);
-  --color-text-light: var(--color-slate-500);
+  --color-text-secondary: var(--color-slate-500);
   --color-body-bg: var(--color-black);
   --color-modal-bg: var(--color-gray-950);
   --color-primary: var(--color-gray-800);
@@ -17,15 +17,32 @@
   --color-my-red: var(--color-red-900);
   --color-my-blue: var(--color-blue-900);
   --color-my-green: var(--color-green-900);
+  --color-slider-thumb: var(--color-gray-200);
   --body-font-size: 17px;
   --material-icon-font-size: 24px;
   --default-font-family: "Source Sans 3", sans-serif;
 }
 
+.light,
+.light * {
+  --color-body-bg: var(--color-white);
+  --color-text: var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-500);
+  --color-modal-bg: var(--color-gray-100);
+  --color-primary: var(--color-gray-200);
+  --color-light-primary: var(--color-gray-300);
+  --color-active: var(--color-gray-300);
+  --color-link: var(--color-sky-700);
+  --color-my-red: var(--color-red-800);
+  --color-my-blue: var(--color-blue-800);
+  --color-my-green: var(--color-green-800);
+  --color-slider-thumb: var(--color-gray-500);
+}
+
 .oldschool,
 .oldschool * {
   --color-text: #000;
-  --color-text-light: #666;
+  --color-text-secondary: #666;
   --color-body-bg: #fff;
   --color-modal-bg: #eee;
   --color-primary: #ddd;
@@ -35,17 +52,18 @@
   --color-my-red: #f00;
   --color-my-blue: #00f;
   --color-my-green: #0f0;
+  --color-slider-thumb: #eee;
   --body-font-size: 14px;
   --material-icon-font-size: 20px;
   --default-font-family: "Arial", sans-serif;
 }
 
 @utility my-round {
-  @apply theme-default:rounded-sm;
+  @apply modern:rounded-sm;
 }
 
 @utility my-shadow {
-  @apply theme-default:shadow-md;
+  @apply modern:shadow-md;
 }
 
 @utility font-ui {
@@ -127,29 +145,29 @@ input[type="range"] {
   background: transparent;
 }
 
-.theme-default input[type="range"]::-moz-range-track {
+.modern input[type="range"]::-moz-range-track {
   @apply bg-(--color-primary) h-2 rounded-full;
 }
 
-.theme-default input[type="range"]::-webkit-slider-runnable-track {
+.modern input[type="range"]::-webkit-slider-runnable-track {
   @apply bg-(--color-primary) h-2 rounded-full;
 }
 
-.theme-default input[type="range"]::-moz-range-thumb {
-  @apply bg-gray-200 size-4 rounded-full border-none cursor-pointer;
+.modern input[type="range"]::-moz-range-thumb {
+  @apply bg-(--color-slider-thumb) size-4 rounded-full border-none cursor-pointer;
 }
 
-.theme-default input[type="range"]::-webkit-slider-thumb {
-  @apply bg-gray-200 size-4 rounded-full border-none cursor-pointer -mt-1;
+.modern input[type="range"]::-webkit-slider-thumb {
+  @apply bg-(--color-slider-thumb) size-4 rounded-full border-none cursor-pointer -mt-1;
   -webkit-appearance: none;
 }
 
 .oldschool input[type="range"]::-moz-range-track {
-  @apply bg-[#eee] h-2;
+  @apply bg-(--color-primary) h-2;
 }
 
 .oldschool input[type="range"]::-moz-range-thumb {
-  @apply bg-[#ddd] [border-style:outset] border-[2px] border-(--color-active) size-4 border-none cursor-pointer rounded-none;
+  @apply bg-(--color-slider-thumb) [border-style:outset] border-[2px] border-(--color-active) size-4 border-none cursor-pointer rounded-none;
 }
 
 input[type="number"] {

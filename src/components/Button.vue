@@ -58,10 +58,10 @@ const iconSource = map.get(props.icon ?? "stop");
       @click="$emit('click')"
     >
       <template v-if="icon">
-        <div class="material theme-default:inline-block! oldschool:hidden!">
+        <div class="material modern:inline-block! oldschool:hidden!">
           {{ icon }}
         </div>
-        <div class="theme-default:hidden oldschool:inline size-fit">
+        <div class="modern:hidden oldschool:inline size-fit">
           <img :src="iconSource" class="block" />
         </div>
       </template>

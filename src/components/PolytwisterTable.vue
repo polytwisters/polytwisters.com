@@ -69,7 +69,7 @@ onMounted(() => {
 
 td,
 th {
-  @apply theme-default:p-1;
+  @apply modern:p-1;
 }
 
 tr.active {
