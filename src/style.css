@@ -59,11 +59,11 @@
 }
 
 @utility my-round {
-  @apply modern:rounded-sm;
+  @apply rounded-sm oldschool:rounded-none;
 }
 
 @utility my-shadow {
-  @apply modern:shadow-md;
+  @apply shadow-md oldschool:shadow-none;
 }
 
 @utility font-ui {
@@ -145,19 +145,19 @@ input[type="range"] {
   background: transparent;
 }
 
-.modern input[type="range"]::-moz-range-track {
+input[type="range"]::-moz-range-track {
   @apply bg-(--color-primary) h-2 rounded-full;
 }
 
-.modern input[type="range"]::-webkit-slider-runnable-track {
+input[type="range"]::-webkit-slider-runnable-track {
   @apply bg-(--color-primary) h-2 rounded-full;
 }
 
-.modern input[type="range"]::-moz-range-thumb {
+input[type="range"]::-moz-range-thumb {
   @apply bg-(--color-slider-thumb) size-4 rounded-full border-none cursor-pointer;
 }
 
-.modern input[type="range"]::-webkit-slider-thumb {
+input[type="range"]::-webkit-slider-thumb {
   @apply bg-(--color-slider-thumb) size-4 rounded-full border-none cursor-pointer -mt-1;
   -webkit-appearance: none;
 }

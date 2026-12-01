@@ -14,16 +14,16 @@ import InfoBox from "@/components/InfoBox.vue";
 watch(
   globalState.theme,
   (newValue) => {
+    const classes = document.documentElement.classList;
+    for (let token of ["modern", "light", "oldschool", "cyberpunk"]) {
+      classes.remove(token);
+    }
     if (newValue === Theme.Oldschool) {
-      document.documentElement.classList.remove("modern");
-      document.documentElement.classList.add("oldschool");
+      classes.add("oldschool");
     } else {
-      document.documentElement.classList.remove("oldschool");
-      document.documentElement.classList.add("modern");
+      classes.add("modern");
       if (newValue === Theme.Light) {
-        document.documentElement.classList.add("light");
-      } else {
-        document.documentElement.classList.remove("light");
+        classes.add("light");
       }
     }
   },

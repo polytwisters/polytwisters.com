@@ -69,7 +69,7 @@ onMounted(() => {
 
 td,
 th {
-  @apply modern:p-1;
+  @apply p-1 oldschool:p-0;
 }
 
 tr.active {

@@ -74,7 +74,7 @@ dl {
 
 dd,
 dt {
-  @apply modern:py-1;
+  @apply py-1 oldschool:py-0;
 }
 
 dt {
