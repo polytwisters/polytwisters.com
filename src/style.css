@@ -19,6 +19,7 @@
   --color-my-blue: var(--color-blue-900);
   --color-my-green: var(--color-green-900);
   --color-slider-thumb: var(--color-gray-200);
+  --color-slider-track: var(--color-gray-800);
   --body-font-size: 17px;
   --material-icon-font-size: 24px;
   --default-font-family: "Source Sans 3", sans-serif;
@@ -38,6 +39,7 @@
   --color-my-blue: var(--color-blue-800);
   --color-my-green: var(--color-green-800);
   --color-slider-thumb: var(--color-gray-500);
+  --color-slider-track: var(--color-gray-200);
 }
 
 .oldschool,
@@ -54,6 +56,7 @@
   --color-my-blue: #00f;
   --color-my-green: #0f0;
   --color-slider-thumb: #eee;
+  --color-slider-track: #ddd;
   --body-font-size: 14px;
   --material-icon-font-size: 20px;
   --default-font-family: "Arial", sans-serif;
@@ -61,19 +64,20 @@
 
 .cyber,
 .cyber * {
-  --color-text: var(--color-slate-100);
-  --color-text-secondary: var(--color-slate-500);
-  --color-body-bg: var(--color-black);
-  --color-modal-bg: var(--color-gray-950);
+  --color-text: white;
+  --color-text-secondary: #c5fff1;
+  --color-body-bg: black;
+  --color-modal-bg: black;
   --color-primary: transparent;
-  --color-light-primary: var(--color-gray-700);
-  --color-active: var(--color-gray-600);
-  --color-link: var(--color-sky-200);
+  --color-light-primary: rgba(255, 255, 255, 0.2);
+  --color-active: rgba(255, 255, 255, 0.3);
+  --color-link: var(--color-blue-400);
   --color-my-red: var(--color-red-900);
   --color-my-blue: var(--color-blue-900);
   --color-my-green: var(--color-green-900);
-  --color-slider-thumb: var(--color-gray-200);
-  --body-font-size: 17px;
+  --color-slider-thumb: var(--color-white);
+  --color-slider-track: white;
+  --body-font-size: 20px;
   --material-icon-font-size: 24px;
   --default-font-family: monospace;
 }
@@ -151,6 +155,9 @@ button,
 .button {
   @apply bg-(--color-primary) my-round h-8 p-1 cursor-pointer active:bg-(--color-active) hover:bg-(--color-light-primary) font-ui;
   @apply oldschool-border;
+  @variant cyber {
+    @apply border-1 border-white;
+  }
 }
 
 button.active {
@@ -165,12 +172,9 @@ input[type="range"] {
   background: transparent;
 }
 
-input[type="range"]::-moz-range-track {
-  @apply bg-(--color-primary) h-2 rounded-full;
-}
-
+input[type="range"]::-moz-range-track,
 input[type="range"]::-webkit-slider-runnable-track {
-  @apply bg-(--color-primary) h-2 rounded-full;
+  @apply bg-(--color-slider-track) h-2 rounded-full;
 }
 
 input[type="range"]::-moz-range-thumb {
@@ -188,6 +192,13 @@ input[type="range"]::-webkit-slider-thumb {
 
 .oldschool input[type="range"]::-moz-range-thumb {
   @apply bg-(--color-slider-thumb) [border-style:outset] border-[2px] border-(--color-active) size-4 border-none cursor-pointer rounded-none;
+}
+
+@variant cyber {
+  input[type="range"]::-moz-range-track,
+  input[type="range"]::-webkit-slider-runnable-track {
+    @apply border-white rounded-none! h-1;
+  }
 }
 
 input[type="number"] {
