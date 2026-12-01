@@ -42,6 +42,15 @@ defineEmits<{
         />
         <label for="oldschool">Oldschool</label>
       </div>
+      <div class="flex gap-1">
+        <input
+          type="radio"
+          id="cyberpunk"
+          :value="Theme.Cyber"
+          v-model="theme"
+        />
+        <label for="cyber">Cyber</label>
+      </div>
     </div>
 
     <div class="my-5 flex gap-2">

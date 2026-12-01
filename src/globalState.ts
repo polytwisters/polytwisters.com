@@ -112,6 +112,7 @@ export enum Theme {
   Dark,
   Light,
   Oldschool,
+  Cyber,
 }
 
 // Settings.

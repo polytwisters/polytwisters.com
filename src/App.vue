@@ -15,11 +15,13 @@ watch(
   globalState.theme,
   (newValue) => {
     const classes = document.documentElement.classList;
-    for (let token of ["modern", "light", "oldschool", "cyberpunk"]) {
+    for (let token of ["modern", "light", "oldschool", "cyber"]) {
       classes.remove(token);
     }
     if (newValue === Theme.Oldschool) {
       classes.add("oldschool");
+    } else if (newValue === Theme.Cyber) {
+      classes.add("cyber");
     } else {
       classes.add("modern");
       if (newValue === Theme.Light) {
