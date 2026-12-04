@@ -106,7 +106,6 @@ const showRings: Ref<boolean> = ref(false);
 
 const canvas = useTemplateRef<HTMLCanvasElement>("canvas");
 
-const shaderError: Ref<boolean> = ref(false);
 const shaderLog: Ref<string> = ref("");
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -342,6 +341,17 @@ onMounted(() => {
     alpha: true,
   });
 
+  renderer.debug.checkShaderErrors = true;
+  renderer.debug.onShaderError = function (
+    gl,
+    _program,
+    _vertexShader,
+    fragmentShader,
+  ) {
+    error.value = `Shader compilation failed.`;
+    shaderLog.value = gl.getShaderInfoLog(fragmentShader) || "";
+  };
+
   function updateUniforms() {
     const newUniforms = getUniforms();
     for (let key of Object.keys(newUniforms)) {
@@ -425,6 +435,7 @@ onUnmounted(() => {
     >
       <div class="error-message">
         <p><strong>Error:</strong> {{ error }}</p>
+        <pre class="text-sm" v-if="shaderLog">{{ shaderLog }}</pre>
       </div>
     </div>
 
