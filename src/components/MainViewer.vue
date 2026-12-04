@@ -20,6 +20,7 @@ import * as cameraControls from "@/cameraControls";
 import Axes from "@/Axes.vue";
 
 import * as THREE from "three";
+import { WebGL } from "three/examples/jsm/Addons.js";
 import { Vector3 } from "three";
 import { encodeRegionMode, type Region } from "@/arcPolygon";
 
@@ -36,6 +37,8 @@ const cameraDirection = camera.direction;
 const devMode = globalState.devMode;
 
 const fullscreen = false;
+
+const error = ref("");
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // Geometry
@@ -311,6 +314,11 @@ let renderingEnabled = true;
 let animationFrame: null | number = null;
 
 onMounted(() => {
+  if (!WebGL.isWebGL2Available()) {
+    error.value = "WebGL unavailable or disabled in your browser.";
+    return;
+  }
+
   cameraControls.enablePointerEvents();
 
   const threeCamera = new THREE.Camera();
@@ -393,6 +401,7 @@ onUnmounted(() => {
   <!-- min-h-0 min-w-0 prevents container from growing the grid. -->
   <div class="relative w-full min-h-0 min-w-0 oldschool:bg-[#aaa]">
     <canvas
+      v-if="!error"
       ref="canvas"
       class="block aspect-square w-full h-full object-contain cursor-grab active:cursor-grabbing"
       @pointerdown="cameraControls.canvasPointerDown"
@@ -401,19 +410,22 @@ onUnmounted(() => {
     ></canvas>
 
     <div
+      v-if="error"
       :class="[
         'flex',
         'flex-row',
         'items-center',
         'justify-center',
+        'w-full',
+        'h-full',
         ...(fullscreen
           ? ['fixed', 'left-0', 'top-0', 'w-screen', 'h-screen']
           : ['relative']),
       ]"
-      ref="container"
-      v-if="!shaderError"
     >
-      <pre v-if="shaderError">{{ shaderLog }}</pre>
+      <div class="error-message">
+        <p><strong>Error:</strong> {{ error }}</p>
+      </div>
     </div>
 
     <Axes
