@@ -14,6 +14,7 @@
   --color-light-primary: var(--color-gray-700);
   --color-active: var(--color-gray-600);
   --color-link: var(--color-sky-200);
+  --color-error-bg: var(--color-red-950);
   --color-my-red: var(--color-red-900);
   --color-my-blue: var(--color-blue-900);
   --color-my-green: var(--color-green-900);
@@ -33,6 +34,7 @@
   --color-light-primary: var(--color-gray-300);
   --color-active: var(--color-gray-300);
   --color-link: var(--color-sky-700);
+  --color-error-bg: var(--color-red-100);
   --color-my-red: var(--color-red-800);
   --color-my-blue: var(--color-blue-800);
   --color-my-green: var(--color-green-800);
@@ -49,6 +51,7 @@
   --color-light-primary: #eee;
   --color-active: #eee;
   --color-link: #00a;
+  --color-error-bg: #eee;
   --color-my-red: #f00;
   --color-my-blue: #00f;
   --color-my-green: #0f0;
@@ -182,5 +185,5 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 .error-message {
-  @apply bg-red-950 p-2 my-round;
+  @apply bg-(--color-error-bg) p-2 my-round oldschool-border;
 }
