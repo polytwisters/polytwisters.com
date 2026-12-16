@@ -11,12 +11,24 @@
 <style scoped>
 @reference "@/style.css";
 
+section > h1 {
+  @apply text-lg font-bold my-5;
+}
+
 article > h2 {
   @apply text-2xl font-bold my-5;
 }
 
-section > h1 {
-  @apply text-lg font-bold my-5;
+article > h3 {
+  @apply text-xl font-bold my-5;
+}
+
+dt {
+  @apply font-bold;
+}
+
+dd {
+  @apply ml-8 mb-3;
 }
 
 p {

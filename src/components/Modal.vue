@@ -1,48 +1,18 @@
 <script setup lang="ts">
 import Button from "./Button.vue";
-import { useTemplateRef, watch } from "vue";
-
-const dialog = useTemplateRef<HTMLDialogElement>("dialog");
-
-const emit = defineEmits<{
-  (e: "close"): void;
-}>();
-
-const { show } = defineProps<{ show: boolean }>();
-
-// If show flips from false to true, show the modal.
-watch(
-  () => show,
-  (newValue) => {
-    if (newValue) {
-      dialog.value?.showModal();
-    } else {
-      dialog.value?.close();
-    }
-  },
-);
-
-function close() {
-  emit("close");
-}
+const { id } = defineProps<{ id: string }>();
 </script>
 
 <template>
-  <!--
-  The -translate-x-1/2 -translate-y-1/2 bits center the dialog horizontally and vertically. We
-  cannot use grid/flexbox here (believe me, I tried).
-  -->
   <dialog
+    :id="id"
     ref="dialog"
     closedby="any"
-    class="fixed max-h-[calc(100vh-5rem)] top-[50vh] -translate-y-1/2 w-[50rem] max-w-[calc(100vw-5rem)] left-[50vw] -translate-x-1/2 p-5 modern:backdrop:bg-transparent modern:backdrop:backdrop-blur-sm bg-(--color-modal-bg) my-round my-shadow"
-    @close="close"
+    class="p-5 m-auto max-w-3xl bg-(--color-modal-bg) my-round my-shadow modern:backdrop:bg-transparent modern:backdrop:backdrop-blur-sm"
   >
-    <div class="absolute top-0 right-0">
-      <Button icon="close" @click="close()" />
-    </div>
-    <div class="w-full h-full overflow-y-auto">
-      <slot />
+    <slot />
+    <div class="fixed top-2 right-2">
+      <Button icon="close" :close-modal="id" />
     </div>
   </dialog>
 </template>

@@ -97,9 +97,6 @@ export function takeScreenshot() {
   takingScreenshot.value = true;
 }
 
-export const showingHelpModal: Ref<boolean> = ref(false);
-export const showingSettingsModal: Ref<boolean> = ref(false);
-
 export const expandedView: Ref<boolean> = ref(false);
 export function expandView() {
   expandedView.value = true;

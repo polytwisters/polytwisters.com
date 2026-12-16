@@ -1,22 +1,7 @@
 <script setup lang="ts">
-import { showingHelpModal, showingSettingsModal } from "@/globalState";
 import Modal from "@/components/Modal.vue";
 import Article from "@/components/Article.vue";
 import Settings from "@/components/Settings.vue";
-
-function showHelpModal() {
-  showingHelpModal.value = true;
-}
-function closeHelpModal() {
-  showingHelpModal.value = false;
-}
-
-function showSettingsModal() {
-  showingSettingsModal.value = true;
-}
-function closeSettingsModal() {
-  showingSettingsModal.value = false;
-}
 
 const version = import.meta.env.PACKAGE_VERSION;
 </script>
@@ -30,25 +15,27 @@ const version = import.meta.env.PACKAGE_VERSION;
     <div class="flex-1 flex flex-row items-center justify-end gap-2">
       <button
         class="button cursor-pointer hidden md:flex flex-row items-center gap-1"
-        @click="showSettingsModal"
+        command="show-modal"
+        commandfor="settings-modal"
       >
         <div class="material oldschool:hidden!">settings</div>
         <img class="hidden oldschool:block" src="@/assets/icons/settings.png" />
         <div>Settings</div>
       </button>
-      <Modal :show="showingSettingsModal" @close="closeSettingsModal">
-        <Settings @close="closeSettingsModal" />
+      <Modal id="settings-modal">
+        <Settings />
       </Modal>
 
       <button
-        @click="showHelpModal"
         class="button cursor-pointer flex flex-row items-center gap-1"
+        command="show-modal"
+        commandfor="article-modal"
       >
         <div class="material oldschool:hidden!">help</div>
         <img class="hidden oldschool:block" src="@/assets/icons/help.png" />
         <div>What is this?</div>
       </button>
-      <Modal :show="showingHelpModal" @close="closeHelpModal">
+      <Modal id="article-modal">
         <Article />
       </Modal>
 
