@@ -38,6 +38,7 @@ const props = defineProps<{
   text?: string;
   help?: string;
   wide?: boolean;
+  closeModal?: string;
 }>();
 
 const iconSource = map.get(props.icon ?? "stop");
@@ -56,6 +57,8 @@ const iconSource = map.get(props.icon ?? "stop");
         'w-24': wide,
       }"
       @click="$emit('click')"
+      :command="closeModal ? 'close' : ''"
+      :commandfor="closeModal"
     >
       <template v-if="icon">
         <div class="material inline-block! oldschool:hidden!">

@@ -49,6 +49,6 @@ defineEmits<{
       <label for="dev-mode"> Enable development features </label>
     </div>
 
-    <Button icon="check" text="Done" @click="$emit('close')" />
+    <Button icon="check" text="Done" close-modal="settings-modal" />
   </article>
 </template>
