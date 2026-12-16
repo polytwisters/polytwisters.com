@@ -61,6 +61,10 @@
   --default-font-family: "Arial", sans-serif;
 }
 
+.oldschool svg * {
+  shape-rendering: crispEdges;
+}
+
 @utility my-round {
   @apply rounded-sm oldschool:rounded-none;
 }
