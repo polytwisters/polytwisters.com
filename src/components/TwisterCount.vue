@@ -14,13 +14,13 @@ const isRegular = computed(
 </script>
 
 <template>
-  <div v-if="isRegular" class="flex flex-row">
+  <span v-if="isRegular">
     {{ numTwisters }}
-  </div>
-  <div v-else>
+  </span>
+  <span v-else>
     {{ numTwisters }} = {{ orbitACount }}<sub>A</sub> + {{ orbitBCount
     }}<sub>B</sub>
-  </div>
+  </span>
 </template>
 
 <style scoped>
