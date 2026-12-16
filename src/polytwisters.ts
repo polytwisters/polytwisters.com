@@ -4,9 +4,9 @@ import { Polyhedron, symbolToPolyhedron } from "./wythoff";
 import { PolytwisterSymbol } from "./symbol";
 import { C2 } from "./complex";
 import { square } from "./mathUtils";
-import * as arcPolygon from "./arcPolygon";
+import * as arcPolygon from "./twisterFilling";
 import _ from "lodash";
-import { type Region } from "./arcPolygon";
+import { type Region } from "./twisterFilling";
 
 export function getTorusMaxRadius(p1: C2, p2: C2): number {
   // Transform the pair (p1, p2) so that p2 = (1, 0).

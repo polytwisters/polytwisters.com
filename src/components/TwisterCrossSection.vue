@@ -4,14 +4,10 @@ import { Vector2 } from "three";
 import { computed, toRef } from "vue";
 import { faceSymbolToColor } from "@/colors";
 import * as globalState from "@/globalState";
-import { FillingMethod } from "@/arcPolygon";
+import { FillingMethod } from "@/twisterFilling";
+import { ArcPolygon, type Circle } from "@/arcPolygon";
 
 const polytwister = globalState.polytwister;
-
-interface Circle {
-  center: Vector2;
-  radius: number;
-}
 
 const canvasWidth = 300;
 const canvasHeight = 300;
@@ -59,13 +55,11 @@ const circlesAndDots = computed(() => {
       .makeAReal();
     dots.push(new Vector2(z.b.real, z.b.imag));
   }
-  return { circles, dots };
+  return new ArcPolygon(circles, dots);
 });
 
 const circles = toRef(() => circlesAndDots.value.circles);
-const dots = toRef(() => circlesAndDots.value.dots);
-
-const numCircles = computed(() => circles.value.length);
+const dots = toRef(() => circlesAndDots.value.vertices);
 
 const scale = computed(() => {
   const circle = circles.value[0];

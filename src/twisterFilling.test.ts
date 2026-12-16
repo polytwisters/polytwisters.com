@@ -1,5 +1,5 @@
 import { test, expect } from "vitest";
-import * as arcPolygon from "./arcPolygon";
+import * as twisterFilling from "./twisterFilling";
 
 const binaryCases: Array<[[number, number, number, string, string], string]> = [
   // (n, q, d, v, i), regions inner to outer
@@ -43,8 +43,14 @@ test.each(binaryCases)(
     const [n, q, d, vString, iString] = spec;
     const verticesOuter = vString === "+";
     const arcsOuter = iString === "+";
-    const regions = arcPolygon.binaryFill(n, q, d, verticesOuter, arcsOuter);
-    const regionsString = arcPolygon.regionsToString(regions);
+    const regions = twisterFilling.binaryFill(
+      n,
+      q,
+      d,
+      verticesOuter,
+      arcsOuter,
+    );
+    const regionsString = twisterFilling.regionsToString(regions);
     expect(regionsString).toBe(filling);
   },
 );

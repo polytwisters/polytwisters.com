@@ -22,7 +22,7 @@ import Axes from "@/Axes.vue";
 import * as THREE from "three";
 import { WebGL } from "three/examples/jsm/Addons.js";
 import { Vector3 } from "three";
-import { encodeRegionMode, type Region } from "@/arcPolygon";
+import { encodeRegionMode, type Region } from "@/twisterFilling";
 
 // Copy some imports to global namespace so they can be used in template.
 const canvasSize = globalState.canvasSize;

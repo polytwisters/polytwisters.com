@@ -4,7 +4,7 @@ import * as camera from "@/camera";
 import * as cameraControls from "@/cameraControls";
 import Button from "@/components/Button.vue";
 import SmallNavigation from "./SmallNavigation.vue";
-import { FillingMethod } from "@/arcPolygon";
+import { FillingMethod } from "@/twisterFilling";
 
 const fillingMethod = globalState.fillingMethod;
 
