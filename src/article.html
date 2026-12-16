@@ -107,6 +107,109 @@
   on this website.
 </p>
 
+<h2>Usage</h2>
+
+<p>
+  This application displays only the uniform polytwisters, of which there are
+  222 sporadic cases and three infinite families.
+</p>
+
+<h3 id="help-infobox">Infobox</h3>
+
+<p>With every polytwister, the following information is displayed:</p>
+
+<dl>
+  <dt>Symbol</dt>
+  <dd>
+    A symbol which systematically notates all uniform polytwisters. Regular
+    polytwisters are notated using a symbol of the form {<em>a</em>,
+    <em>b</em>}, and nonregular uniform polytwisters are notated with a symbol
+    (<em>a</em>, <em>b</em>) <em>c</em>, where the variables are fractions in
+    lowest terms. This symbol is the entire internal representation of the
+    polytwister, and the Wythoff construction is used to generate the
+    polytwister. I have yet to publish a full explanation of the semantics of
+    this construction, but briefly &pi;/<em>a</em>, &pi;/<em>b</em>, &pi;/<em
+      >c</em
+    >
+    (with <em>c</em> = 2 in the regular case) are the interior angles of a
+    Schwarz triangle with a generator point placed at angle <em>a</em>.
+  </dd>
+
+  <dt>Symmetry</dt>
+  <dd>
+    The symmetry group of the polytwister, using a specialized notation for
+    symmetry groups.
+  </dd>
+  <dt>Regular</dt>
+  <dd>
+    A regular polytwister has all rings congruent, all strips congruent, and all
+    twisters congruent. Although this does not explicitly mention symmetry,
+    these conditions do in fact enforce symmetry (unlike polyhedra).
+  </dd>
+
+  <dt>Convex</dt>
+  <dd>
+    Whether the polytwister is convex. The general family of convex polytwisters
+    (uniform or not) has a nice definition given as an intersection of finitely
+    many
+    <dfn>logs</dfn>, a simple nonlinear inequality in complex 2-space.
+  </dd>
+
+  <dt>Rings, Strips, and Twisters</dt>
+  <dd>
+    The numbers of rings, strips, and twisters. Rings, strips, and twisters are
+    analogous to vertices, edges, and faces of polyhedra, respectively.
+  </dd>
+
+  <dt>Number</dt>
+  <dd>
+    The index into Bowers' sequential listing of all 222 sporadic uniform
+    polytwisters, starting at 1. Polytwisters 1&ndash;36 are regular, and
+    37&ndash;222 are not regular. The infinite families are not indexed. This is
+    for reference purposes only; there is no mathematical significance to the
+    number.
+  </dd>
+  <dt>Acronym</dt>
+  <dd>A short name, called a Bowers-Style Acronym.</dd>
+</dl>
+
+<h3 id="help-symmetry-groups">Symmetry groups</h3>
+
+<p>
+  Polytwisters.com uses a bespoke notation for 4D symmetry groups, which is a
+  small extension to Conway and Smith's notation for the 4D point groups
+  described in <em>On the Quaternions and Octonions</em> (2003). They only
+  assigned symbols for finite subgroups of SO(4). Since all polytwister symmetry
+  groups are infinite, a small (but hopefully logical) extension is necessary to
+  notate them. See also Rastanawi and Rote,
+  <em>Towards a Geometric Understanding of the 4D Point Groups</em> (2022).
+</p>
+
+<p>
+  Given a finite <em>G</em> &lt; O(3) which contains a reflection, let
+  <em>Q</em>(<em>G</em>) be the group of all unit quaternions <em>q</em> such
+  that the 3D rotation <em>p</em> &mapsto; <em>qpq*</em> is a member of
+  <em>G</em>. Then the group comprising all 4D transformations
+  <em>p</em> &mapsto; <em>qpr</em> where <em>r</em> is a unit
+  <em>complex</em> number (not a general unit quaternion) is notated &pm;[<em
+    >G</em
+  >
+  &times; <em>S</em><sup>1</sup>], with <em>S</em><sup>1</sup> being the circle
+  group. Among the uniform polytwisters, the possible choices for <em>G</em> are
+  <em>T</em>, <em>O</em>, and <em>I</em> which are the full tetrahedral (order
+  24), full octahedral (order 48), and full icosahedral (order 60) groups
+  respectively, and <em>D</em><sub>2<em>n</em></sub> is the symmetry group of a
+  regular <em>n</em>-gonal prism (order 2<em>n</em>).
+</p>
+
+<p>
+  For reference, Bowers has names for these groups: &pm;[<em>T</em> &times;
+  <em>S</em><sup>1</sup>] <dfn>tetteric symmetry</dfn>, &pm;[<em>O</em> &times;
+  <em>S</em><sup>1</sup>] <dfn>cubiteric symmetry</dfn>, and &pm;[<em>I</em>
+  &times; <em>S</em><sup>1</sup>] <dfn>doteric symmetry</dfn>. To my knowledge,
+  he does not have names for the ones based on dihedral groups.
+</p>
+
 <h2>About the application</h2>
 
 <p>
@@ -146,7 +249,6 @@
   and Discord for their assistance, in particular galoomba, Violeta, PlanetN9ne,
   <a href="https://shapery.net/">ThePokemonkey123</a>, and Mecejide.
 </p>
-
 <h2>Changelog</h2>
 
 <p>
