@@ -8,23 +8,71 @@ export interface Circle {
 export class ArcPolygon {
   circles: Circle[];
   vertices: Vector2[];
+  /// true if the arcs are oriented outward, containing points further from
+  /// the origin
   outer: boolean;
 
   constructor(circles: Circle[], vertices: Vector2[], outer: boolean) {
     this.circles = circles;
     this.vertices = vertices;
     this.outer = outer;
+    this.normalizeRotation();
+  }
+
+  /// Rotate this arc polygon so there is a point of maximum distance to the
+  /// origin along the Y axis with a negative coordinate, pointing upward.
+  ///
+  /// Exception: if there are only two vertices, they will be vertically oriented.
+  normalizeRotation() {
+    const point =
+      this.outer && this.vertices.length !== 2
+        ? this.circles[0].center.clone()
+        : this.vertices[0].clone();
+    point.normalize();
+    const a = point.x;
+    const b = point.y;
+    // Given a unit vector [a, b], the matrix
+    //     [-b  a]
+    //     [-a -b]
+    // rotates it to [0, -1].
+    const rotate = (vector: Vector2) => {
+      let x = vector.x;
+      let y = vector.y;
+      vector.set(-b * x + a * y, -a * x + -b * y);
+    };
+    for (let vertex of this.vertices) {
+      rotate(vertex);
+    }
+    for (let circle of this.circles) {
+      rotate(circle.center);
+    }
+  }
+
+  scale(ratio: number) {
+    for (let vertex of this.vertices) {
+      vertex.multiplyScalar(ratio);
+    }
+    for (let circle of this.circles) {
+      circle.center.multiplyScalar(ratio);
+      circle.radius *= ratio;
+    }
+  }
+
+  normalizeRadius(): ArcPolygon {
+    this.scale(1 / this.radius());
+    return this;
   }
 
   get circleRadius() {
     return this.circles[0].radius;
   }
 
+  /// Furthest distance of any circle to the origin.
   maxCircleDistance() {
     return this.circles[0].center.length() + this.circles[0].radius;
   }
 
-  /// Furthest distance of any point on the arc polygon
+  /// Furthest distance of any point on the arc polygon to the origin.
   radius() {
     if (this.outer) {
       return this.maxCircleDistance();

@@ -22,11 +22,11 @@ const color = computed(
 );
 
 const arcPolygon = computed(() =>
-  polytwister.value.twisterArcPolygon(faceIndex),
+  polytwister.value.twisterArcPolygon(faceIndex).normalizeRadius(),
 );
 
 const scale = computed(() => {
-  return canvasWidth / 2 / arcPolygon.value.radius();
+  return canvasWidth / 2 / 1.2;
 });
 
 // Coordinate transformation turning mathematical units into pixels.
