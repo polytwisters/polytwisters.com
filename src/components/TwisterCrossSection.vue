@@ -53,6 +53,9 @@ const fillRule = computed(() =>
     ? "evenodd"
     : "nonzero",
 );
+
+const arcThickness = 2;
+const dotRadius = 4;
 </script>
 
 <template>
@@ -79,14 +82,14 @@ const fillRule = computed(() =>
       v-for="dot in arcPolygon.vertices"
       :cx="transformX(dot.x)"
       :cy="transformY(dot.y)"
-      rx="4"
-      ry="4"
+      :rx="dotRadius"
+      :ry="dotRadius"
       fill="var(--color-text)"
     />
     <path
       :d="path"
       stroke="var(--color-text)"
-      stroke-width="2"
+      :stroke-width="arcThickness"
       fill="transparent"
     />
   </svg>
