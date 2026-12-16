@@ -8,6 +8,8 @@ import { pathToString } from "@/arcPolygon";
 
 const polytwister = globalState.polytwister;
 
+const showCircles = false;
+
 const canvasWidth = 300;
 const canvasHeight = 300;
 const center = new THREE.Vector2(canvasWidth / 2, canvasHeight / 2);
@@ -57,9 +59,12 @@ const fillRule = computed(() =>
     xmlns="http://www.w3.org/2000/svg"
     :width="canvasWidth"
     :height="canvasHeight"
+    :viewBox="`0 0 ${canvasWidth} ${canvasHeight}`"
+    preserveAspectRatio="xMidYMid meet"
   >
     <path :d="path" :fill="color" :fill-rule="fillRule" />
     <ellipse
+      v-if="showCircles"
       v-for="circle in arcPolygon.circles"
       :cx="transformX(circle.center.x)"
       :cy="transformY(circle.center.y)"

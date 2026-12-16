@@ -72,7 +72,7 @@ const symmetrySymbol = computed(() =>
 @import "@/style.css";
 
 dl {
-  @apply grid grid-cols-2 my-2 w-50;
+  @apply grid grid-cols-[min-content_1fr] gap-x-4  my-2;
 }
 
 dd,
