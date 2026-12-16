@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { Vector2, Vector3 } from "three";
 import { PolytwisterDef } from "./polytwisterDefs";
 import { Polyhedron, symbolToPolyhedron } from "./wythoff";
 import { PolytwisterSymbol } from "./symbol";
@@ -7,6 +7,7 @@ import { square } from "./mathUtils";
 import * as arcPolygon from "./twisterFilling";
 import _ from "lodash";
 import { type Region } from "./twisterFilling";
+import { Circle, ArcPolygon } from "./arcPolygon";
 
 export function getTorusMaxRadius(p1: C2, p2: C2): number {
   // Transform the pair (p1, p2) so that p2 = (1, 0).
@@ -293,5 +294,43 @@ export class Polytwister {
           ),
         ),
     };
+  }
+
+  twisterArcPolygon(twisterIndex: number): ArcPolygon {
+    const polyhedron = this.polyhedron;
+    const face = polyhedron.faces[twisterIndex];
+    const log = this.logs[twisterIndex];
+    const normalizingTransform = log.normalizingSU2Matrix();
+    const k = 1 / log.abs();
+
+    const circles: Circle[] = [];
+
+    for (let adjacentFaceIndex of polyhedron.getAdjacentFaceIndices(
+      twisterIndex,
+    )) {
+      const z = this.logs[adjacentFaceIndex]
+        .multiplyBySU2Matrix(normalizingTransform)
+        .mulReal(k)
+        .makeBReal();
+      // remove parallel pipes
+      if (z.b.abs() < 1e-3) {
+        continue;
+      }
+      const a = z.a;
+      const b = z.b.real;
+      circles.push({
+        center: new Vector2(-a.real / b, a.imag / b),
+        radius: 1 / b,
+      });
+    }
+    const dots: Vector2[] = [];
+    for (let adjacentVertexIndex of face.vertices) {
+      let z = this.rings[adjacentVertexIndex]
+        .multiplyBySU2Matrix(normalizingTransform)
+        .mulReal(1 / k)
+        .makeAReal();
+      dots.push(new Vector2(z.b.real, z.b.imag));
+    }
+    return new ArcPolygon(circles, dots, this.bloated);
   }
 }

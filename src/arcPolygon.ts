@@ -8,9 +8,112 @@ export interface Circle {
 export class ArcPolygon {
   circles: Circle[];
   vertices: Vector2[];
+  outer: boolean;
 
-  constructor(circles: Circle[], vertices: Vector2[]) {
+  constructor(circles: Circle[], vertices: Vector2[], outer: boolean) {
     this.circles = circles;
     this.vertices = vertices;
+    this.outer = outer;
   }
+
+  get circleRadius() {
+    return this.circles[0].radius;
+  }
+
+  maxCircleDistance() {
+    return this.circles[0].center.length() + this.circles[0].radius;
+  }
+
+  /// Furthest distance of any point on the arc polygon
+  radius() {
+    if (this.outer) {
+      return this.maxCircleDistance();
+    }
+    return this.vertices[0].length();
+  }
+
+  arcFlags() {
+    const start = this.vertices[0];
+    const end = this.vertices[1];
+    const epsilon = 1e-3;
+    const circleRadius = this.circles[0].radius;
+    const circle = this.circles.find(
+      (circle) =>
+        Math.abs(circle.center.distanceTo(start) - circleRadius) <= epsilon &&
+        Math.abs(circle.center.distanceTo(end) - circleRadius) <= epsilon,
+    );
+    if (!circle) {
+      throw new Error("???");
+    }
+    let [sweepFlag, largeArcFlag] = arcFlags(start, end, circle);
+    if (this.outer) {
+      sweepFlag = !sweepFlag;
+      largeArcFlag = !largeArcFlag;
+    }
+    return [sweepFlag, largeArcFlag];
+  }
+
+  asSVGPath(): ArcPolygonSVGPath {
+    let [sweepFlag, largeArcFlag] = this.arcFlags();
+    return {
+      points: this.vertices,
+      circleRadius: this.circleRadius,
+      sweepFlag,
+      largeArcFlag,
+    };
+  }
+}
+
+export interface ArcPolygonSVGPath {
+  points: Vector2[];
+  largeArcFlag: boolean;
+  sweepFlag: boolean;
+  circleRadius: number;
+}
+
+/**
+ * Given the points start & end, and a circle with the given center and radius,
+ * there are two complementary circular arcs with endpoints (start, end) which
+ * are a subset of the given circle. Assume the center is not at 0. One of these
+ * arcs has a midpoint closer to the origin than the other. Pick that one.
+ *
+ * The selected arc is represented using the SVG elliptical arc command, which
+ * has two Boolean flags: "sweep flag" and "large arc flag." Return both these
+ * flags.
+ */
+function arcFlags(
+  start: Vector2,
+  end: Vector2,
+  circle: Circle,
+): [boolean, boolean] {
+  // Displacements from the centers to the two endpoints.
+  const displacement1 = new Vector2(
+    start.x - circle.center.x,
+    start.y - circle.center.y,
+  );
+  const displacement2 = new Vector2(
+    end.x - circle.center.x,
+    end.y - circle.center.y,
+  );
+  // Z-coordinate of the cross product of the two displacement vectors gives us the
+  // handedness of the smaller arc.
+  const smallArcIsClockwise =
+    displacement1.x * displacement2.y - displacement1.y * displacement2.x > 0;
+  // Compute the midpoints of the smaller and larger arcs.
+  const smallArcMidpointDisplacement = displacement1
+    .clone()
+    .add(displacement2)
+    .normalize()
+    .multiplyScalar(circle.radius);
+  const smallArcMidpoint = circle.center
+    .clone()
+    .add(smallArcMidpointDisplacement);
+  const largeArcMidpoint = circle.center
+    .clone()
+    .sub(smallArcMidpointDisplacement);
+  // Determine whether the larger or smaller arc has a closer midpoint to the origin.
+  const largeArcFlag =
+    smallArcMidpoint.lengthSq() > largeArcMidpoint.lengthSq();
+  const sweepFlag = smallArcIsClockwise !== largeArcFlag;
+  return [sweepFlag, largeArcFlag];
 }
