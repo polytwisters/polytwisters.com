@@ -105,6 +105,15 @@ export function exitExpandedView() {
   expandedView.value = false;
 }
 
+export enum Tab {
+  Navigation,
+  Twisters,
+}
+export const tab: Ref<Tab> = ref(Tab.Navigation);
+export function setTab(newTab: Tab) {
+  tab.value = newTab;
+}
+
 export enum Theme {
   Dark,
   Light,

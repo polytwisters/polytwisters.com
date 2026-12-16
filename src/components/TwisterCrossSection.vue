@@ -8,13 +8,14 @@ import { pathToString } from "@/arcPolygon";
 
 const polytwister = globalState.polytwister;
 
-const showCircles = false;
-
 const canvasWidth = 300;
 const canvasHeight = 300;
 const center = new THREE.Vector2(canvasWidth / 2, canvasHeight / 2);
 
-const { faceIndex } = defineProps<{ faceIndex: number }>();
+const { faceIndex, showCircles } = defineProps<{
+  faceIndex: number;
+  showCircles: boolean;
+}>();
 const face = computed(() => polytwister.value.polyhedron.faces[faceIndex]);
 
 const color = computed(

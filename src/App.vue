@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import * as globalState from "@/globalState";
+import { tab, setTab, Tab } from "@/globalState";
 import { Theme } from "@/globalState";
 
 import MainViewer from "@/components/MainViewer.vue";
@@ -31,17 +32,6 @@ watch(
 );
 
 const crossSectionW = globalState.crossSectionW;
-
-enum Tab {
-  Navigation,
-  Twisters,
-}
-
-const tab = ref(Tab.Navigation);
-
-function setTab(newTab: Tab) {
-  tab.value = newTab;
-}
 
 const expandedView = globalState.expandedView;
 </script>
