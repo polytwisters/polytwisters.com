@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { watch } from "vue";
 import * as globalState from "@/globalState";
 import { tab, setTab, Tab } from "@/globalState";
 import { Theme } from "@/globalState";

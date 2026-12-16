@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed } from "vue";
 import TwisterOrbit from "@/components/TwisterOrbit.vue";
 import * as globalState from "@/globalState";
 
