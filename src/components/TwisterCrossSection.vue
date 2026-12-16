@@ -42,12 +42,18 @@ function transformY(y: number) {
 const path = computed(() => {
   const { circleRadius, points, largeArcFlag, sweepFlag } =
     arcPolygon.value.asSVGPath();
+  for (let point of points) {
+    point.set(transformX(point.x), transformY(point.y));
+  }
+  const radius = circleRadius * scale.value;
   const lastPoint = points[points.length - 1];
   const parts = points.map(
     ({ x, y }) =>
-      `A ${circleRadius * scale.value} ${circleRadius * scale.value} 0 ${largeArcFlag ? 1 : 0} ${sweepFlag ? 1 : 0} ${transformX(x)} ${transformY(y)}`,
+      `A ${radius} ${radius} 0 ` +
+      `${largeArcFlag ? 1 : 0} ${sweepFlag ? 1 : 0} ` +
+      `${x} ${y}`,
   );
-  parts.unshift(`M${transformX(lastPoint.x)} ${transformY(lastPoint.y)}`);
+  parts.unshift(`M${lastPoint.x} ${lastPoint.y}`);
   return parts.join(" ");
 });
 

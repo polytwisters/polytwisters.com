@@ -104,7 +104,7 @@ export class ArcPolygon {
   asSVGPath(): ArcPolygonSVGPath {
     let [sweepFlag, largeArcFlag] = this.arcFlags();
     return {
-      points: this.vertices,
+      points: this.vertices.map((x) => x.clone()),
       circleRadius: this.circleRadius,
       sweepFlag,
       largeArcFlag,
