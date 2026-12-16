@@ -35,6 +35,11 @@ const fillRule = computed(() =>
     :width="canvasWidth"
     :height="canvasHeight"
   >
-    <path :d="path" stroke="none" fill="white" :fill-rule="fillRule" />
+    <path
+      :d="path"
+      stroke="none"
+      fill="var(--color-text)"
+      :fill-rule="fillRule"
+    />
   </svg>
 </template>

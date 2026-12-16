@@ -19,7 +19,7 @@ const color = computed(
   () =>
     "#" +
     new THREE.Color(faceSymbolToColor(face.value.symbol))
-      .multiplyScalar(0.5)
+      .multiplyScalar(0.7)
       .getHexString(),
 );
 
@@ -75,8 +75,13 @@ const fillRule = computed(() =>
       :cy="transformY(dot.y)"
       rx="4"
       ry="4"
-      fill="white"
+      fill="var(--color-text)"
     />
-    <path :d="path" stroke="white" stroke-width="2" fill="transparent" />
+    <path
+      :d="path"
+      stroke="var(--color-text)"
+      stroke-width="2"
+      fill="transparent"
+    />
   </svg>
 </template>
