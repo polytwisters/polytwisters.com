@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import * as THREE from "three";
 import { Vector2 } from "three";
 import { computed, toRef } from "vue";
+import { faceSymbolToColor } from "@/colors";
 import * as globalState from "@/globalState";
+import { FillingMethod } from "@/arcPolygon";
 
 const polytwister = globalState.polytwister;
 
@@ -15,9 +18,14 @@ const canvasHeight = 300;
 
 const { faceIndex } = defineProps<{ faceIndex: number }>();
 const face = computed(() => polytwister.value.polyhedron.faces[faceIndex]);
-const symbolN = computed(() => face.value.symbol.n);
-const symbolDenominator = computed(() => face.value.symbol.d);
-const bloated = computed(() => polytwister.value.bloated);
+
+const color = computed(
+  () =>
+    "#" +
+    new THREE.Color(faceSymbolToColor(face.value.symbol))
+      .multiplyScalar(0.5)
+      .getHexString(),
+);
 
 const circlesAndDots = computed(() => {
   const polyhedron = polytwister.value.polyhedron;
@@ -154,6 +162,12 @@ const path = computed(() => {
   parts.unshift(`M${transformX(lastPoint.x)} ${transformY(lastPoint.y)}`);
   return parts.join(" ");
 });
+
+const fillRule = computed(() =>
+  globalState.fillingMethod.value === FillingMethod.Binary
+    ? "evenodd"
+    : "nonzero",
+);
 </script>
 
 <template>
@@ -162,7 +176,7 @@ const path = computed(() => {
     :width="canvasWidth"
     :height="canvasHeight"
   >
-    <path :d="path" stroke="white" stroke-width="2" fill="transparent" />
+    <path :d="path" :fill="color" :fill-rule="fillRule" />
     <ellipse
       v-for="circle in circles"
       :cx="transformX(circle.center.x)"
@@ -181,6 +195,7 @@ const path = computed(() => {
       ry="4"
       fill="white"
     />
+    <path :d="path" stroke="white" stroke-width="2" fill="transparent" />
   </svg>
 </template>
 
