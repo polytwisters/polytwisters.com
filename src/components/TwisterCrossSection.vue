@@ -1,22 +1,19 @@
 <script setup lang="ts">
-import {
-  computed,
-  toRef,
-} from "vue";
+import { computed, toRef } from "vue";
 import * as globalState from "@/globalState";
 import { faceSymbolToColor } from "@/colors";
 
 const polytwister = globalState.polytwister;
 
 interface Circle {
-  x: number,
-  y: number,
-  radius: number
+  x: number;
+  y: number;
+  radius: number;
 }
 
 interface Dot {
-  x: number,
-  y: number
+  x: number;
+  y: number;
 }
 
 const canvasWidth = 300;
@@ -27,7 +24,6 @@ const face = computed(() => polytwister.value.polyhedron.faces[faceIndex]);
 const symbolN = computed(() => face.value.symbol.n);
 const symbolDenominator = computed(() => face.value.symbol.d);
 const bloated = computed(() => polytwister.value.bloated);
-
 
 const circlesAndDots = computed(() => {
   const polyhedron = polytwister.value.polyhedron;
@@ -72,7 +68,9 @@ const numCircles = computed(() => circles.value.length);
 
 const scale = computed(() => {
   const circle = circles.value[0];
-  return canvasWidth / 2 / ((Math.hypot(circle.x, circle.y) + circle.radius) * 1.2);
+  return (
+    canvasWidth / 2 / ((Math.hypot(circle.x, circle.y) + circle.radius) * 1.2)
+  );
 });
 
 function transformX(x: number) {
@@ -83,16 +81,27 @@ function transformY(y: number) {
 }
 
 const path = computed(() => {
-  const points = dots.value.map(({ x, y }) =>
-    ({ x: transformX(x), y: transformY(y) })
-  );
+  const points = dots.value.map(({ x, y }) => ({
+    x: transformX(x),
+    y: transformY(y),
+  }));
   const lastPoint = points[points.length - 1];
   const circle = circles.value[0];
   const circleRadius = circle.radius * scale.value;
-  const sweepFlag = 1;
-  const largeArcFlag = 0;
-  const parts = points.map(({ x, y }) =>
-    `A ${circleRadius} ${circleRadius} 0 ${largeArcFlag} ${sweepFlag} ${x} ${y}`
+
+  const clockwise = points[0].x * points[1].y - points[0].y * points[1].x > 0;
+
+  let sweepFlag = clockwise;
+  let largeArcFlag = false;
+
+  if (polytwister.value.bloated) {
+    sweepFlag = !sweepFlag;
+    largeArcFlag = !largeArcFlag;
+  }
+
+  const parts = points.map(
+    ({ x, y }) =>
+      `A ${circleRadius} ${circleRadius} 0 ${largeArcFlag ? 1 : 0} ${sweepFlag ? 1 : 0} ${x} ${y}`,
   );
   parts.unshift(`M${lastPoint.x} ${lastPoint.y}`);
   return parts.join(" ");
@@ -100,7 +109,11 @@ const path = computed(() => {
 </script>
 
 <template>
-  <svg xmlns="http://www.w3.org/2000/svg" :width="canvasWidth" :height="canvasHeight">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    :width="canvasWidth"
+    :height="canvasHeight"
+  >
     <path :d="path" stroke="white" stroke-width="2" fill="transparent" />
     <ellipse
       v-for="circle in circles"
@@ -111,16 +124,16 @@ const path = computed(() => {
       stroke="#888"
       stroke-opacity="0.3"
       fill="transparent"
-      />
+    />
     <ellipse
       v-for="dot in dots"
       :cx="transformX(dot.x)"
       :cy="transformY(dot.y)"
       rx="4"
       ry="4"
-      fill="white" />
+      fill="white"
+    />
   </svg>
 </template>
 
-<style>
-</style>
+<style></style>
