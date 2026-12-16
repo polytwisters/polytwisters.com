@@ -3,6 +3,7 @@ import { computed } from "vue";
 import * as globalState from "@/globalState";
 import SymmetryGroupDisplay from "@/components/SymmetryGroupDisplay.vue";
 import SmallNavigation from "@/components/SmallNavigation.vue";
+import TwisterCount from "./TwisterCount.vue";
 
 const polytwisterDef = globalState.polytwisterDef;
 const polytwister = globalState.polytwister;
@@ -53,7 +54,9 @@ const symmetrySymbol = computed(() =>
         <dt>Strips</dt>
         <dd>{{ polytwister.polyhedron.edges.length }}</dd>
         <dt>Twisters</dt>
-        <dd>{{ polytwister.polyhedron.faces.length }}</dd>
+        <dd>
+          <TwisterCount />
+        </dd>
       </dl>
       <dl>
         <dt>Number</dt>

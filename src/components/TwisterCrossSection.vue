@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import * as THREE from "three";
-import { computed, toRef } from "vue";
+import { computed } from "vue";
 import { faceSymbolToColor } from "@/colors";
 import * as globalState from "@/globalState";
 import { FillingMethod } from "@/twisterFilling";
+import { pathToString } from "@/arcPolygon";
 
 const polytwister = globalState.polytwister;
 
 const canvasWidth = 300;
 const canvasHeight = 300;
+const center = new THREE.Vector2(canvasWidth / 2, canvasHeight / 2);
 
 const { faceIndex } = defineProps<{ faceIndex: number }>();
 const face = computed(() => polytwister.value.polyhedron.faces[faceIndex]);
@@ -33,29 +35,15 @@ const scale = computed(() => {
 // Don't use any reflections here, or it will mess up the handedness of sweep flags
 // in the elliptic arcs.
 function transformX(x: number) {
-  return canvasWidth / 2 + x * scale.value;
+  return center.x + x * scale.value;
 }
 function transformY(y: number) {
-  return canvasHeight / 2 + y * scale.value;
+  return center.y + y * scale.value;
 }
 
-const path = computed(() => {
-  const { circleRadius, points, largeArcFlag, sweepFlag } =
-    arcPolygon.value.asSVGPath();
-  for (let point of points) {
-    point.set(transformX(point.x), transformY(point.y));
-  }
-  const radius = circleRadius * scale.value;
-  const lastPoint = points[points.length - 1];
-  const parts = points.map(
-    ({ x, y }) =>
-      `A ${radius} ${radius} 0 ` +
-      `${largeArcFlag ? 1 : 0} ${sweepFlag ? 1 : 0} ` +
-      `${x} ${y}`,
-  );
-  parts.unshift(`M${lastPoint.x} ${lastPoint.y}`);
-  return parts.join(" ");
-});
+const path = computed(() =>
+  pathToString(arcPolygon.value.asSVGPath(), scale.value, center),
+);
 
 const fillRule = computed(() =>
   globalState.fillingMethod.value === FillingMethod.Binary
@@ -92,5 +80,3 @@ const fillRule = computed(() =>
     <path :d="path" stroke="white" stroke-width="2" fill="transparent" />
   </svg>
 </template>
-
-<style></style>

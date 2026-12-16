@@ -119,6 +119,25 @@ export interface ArcPolygonSVGPath {
   circleRadius: number;
 }
 
+export function pathToString(
+  { points, largeArcFlag, sweepFlag, circleRadius }: ArcPolygonSVGPath,
+  scale: number,
+  translate: Vector2,
+) {
+  const transformedPoints = points.map((point) => {
+    return point.clone().multiplyScalar(scale).add(translate);
+  });
+  const r = circleRadius * scale;
+  const laf = largeArcFlag ? 1 : 0;
+  const swf = sweepFlag ? 1 : 0;
+  const lastPoint = transformedPoints[transformedPoints.length - 1];
+  const parts = transformedPoints.map(
+    ({ x, y }) => `A ${r} ${r} 0 ${laf} ${swf} ${x} ${y}`,
+  );
+  parts.unshift(`M${lastPoint.x} ${lastPoint.y}`);
+  return parts.join(" ");
+}
+
 /**
  * Given the points start & end, and a circle with the given center and radius,
  * there are two complementary circular arcs with endpoints (start, end) which

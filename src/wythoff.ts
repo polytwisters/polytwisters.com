@@ -138,6 +138,10 @@ export class Polyhedron {
     return this.faces.findIndex((face) => face.orbit === orbit);
   }
 
+  numFacesInOrbit(orbit: number): number {
+    return this.faces.filter((face) => face.orbit === orbit).length;
+  }
+
   export() {
     return {
       faces: this.faces.map((face) => ({
