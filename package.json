@@ -13,7 +13,6 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@types/katex": "^0.16.7",
     "@types/three": "^0.175.0",
     "lodash": "^4.17.21",
     "three": "^0.175.0",
