@@ -6,6 +6,7 @@ import { Theme } from "@/globalState";
 
 import MainViewer from "@/components/MainViewer.vue";
 import PolytwisterTable from "@/components/PolytwisterTable.vue";
+import Gallery from "@/components/Gallery.vue";
 import WSlider from "@/components/WSlider.vue";
 import TopBar from "@/components/TopBar.vue";
 import MainViewerControls from "@/components/MainViewerControls.vue";
@@ -61,13 +62,19 @@ const expandedView = globalState.expandedView;
         <nav>
           <ul class="flex flex-row font-ui">
             <li
+              :class="{ active: tab === Tab.Gallery, 'cursor-pointer': true }"
+              @click="setTab(Tab.Gallery)"
+            >
+              Gallery
+            </li>
+            <li
               :class="{
                 active: tab === Tab.Navigation,
                 'cursor-pointer': true,
               }"
               @click="setTab(Tab.Navigation)"
             >
-              Navigation
+              List
             </li>
             <li
               :class="{ active: tab === Tab.Twisters, 'cursor-pointer': true }"
@@ -79,6 +86,7 @@ const expandedView = globalState.expandedView;
         </nav>
         <TwisterCrossSections v-if="tab === Tab.Twisters" />
         <PolytwisterTable v-if="tab === Tab.Navigation" />
+        <Gallery v-if="tab === Tab.Gallery" />
       </div>
     </div>
 

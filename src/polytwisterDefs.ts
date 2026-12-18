@@ -35,6 +35,10 @@ export class PolytwisterDef {
     return this.symbol.serializeURI();
   }
 
+  fileName(): string {
+    return this.id().replace(/\//g, "s");
+  }
+
   asFields(): PolytwisterFields {
     return {
       name: this.name,
@@ -49,6 +53,7 @@ export class PolytwisterDef {
       bug: this.bug,
       index: this.index,
       id: this.id(),
+      fileName: this.fileName(),
     };
   }
 
@@ -66,6 +71,7 @@ export class PolytwisterDef {
 export interface PolytwisterFields {
   id: string;
   name: string;
+  fileName: string;
   acronym?: string;
   symbol: PolytwisterSymbol;
   symbolString: string;

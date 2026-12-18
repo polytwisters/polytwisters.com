@@ -129,6 +129,7 @@ export function exitExpandedView() {
 export enum Tab {
   Navigation,
   Twisters,
+  Gallery,
 }
 export const tab: Ref<Tab> = ref(Tab.Navigation);
 export function setTab(newTab: Tab) {
