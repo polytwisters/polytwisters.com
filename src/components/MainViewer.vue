@@ -384,16 +384,25 @@ onMounted(() => {
       renderer.render(scene, threeCamera);
     }
 
-    if (globalState.takingScreenshot.value) {
+    if (globalState.screenshotCallbacks.length !== 0) {
       renderer.domElement.toBlob((blob) => {
-        if (blob) {
-          let url = URL.createObjectURL(blob);
-          window.open(url);
-          URL.revokeObjectURL(url);
+        if (!blob) {
+          for (let { reject } of globalState.screenshotCallbacks) {
+            reject();
+          }
+          return;
+        } else {
+          for (let { resolve } of globalState.screenshotCallbacks) {
+            console.log();
+            resolve(blob);
+          }
+        }
+        while (globalState.screenshotCallbacks.length !== 0) {
+          globalState.screenshotCallbacks.pop();
         }
       });
-      globalState.takingScreenshot.value = false;
     }
+
     animationFrame = requestAnimationFrame(update);
   }
   animationFrame = requestAnimationFrame(update);

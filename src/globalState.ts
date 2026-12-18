@@ -4,6 +4,8 @@ import { Polytwister } from "./polytwisters";
 import { PolytwisterSymbol } from "./symbol";
 import { database } from "./polytwisterDefs";
 import { FillingMethod } from "./twisterFilling";
+import * as camera from "@/camera";
+import * as zip from "@zip.js/zip.js";
 
 const DEFAULT_POLYTWISTER_ID: string = "5/3.3/2.3";
 const UNIFORM: string = "uniform=";
@@ -57,10 +59,16 @@ watch(polytwisterID, (value) => {
 });
 
 export function next() {
+  if (renderingAll.value) {
+    return;
+  }
   polytwisterID.value = database.getNextPolytwister(polytwisterID.value);
 }
 
 export function previous() {
+  if (renderingAll.value) {
+    return;
+  }
   polytwisterID.value = database.getPreviousPolytwister(polytwisterID.value);
 }
 
@@ -92,9 +100,22 @@ export const canvasSize: Ref<number> = ref(480);
 // the twisty nature a bit better.
 export const crossSectionW: Ref<number> = ref(0.02);
 
-export const takingScreenshot: Ref<boolean> = ref(false);
-export function takeScreenshot() {
-  takingScreenshot.value = true;
+export const screenshotCallbacks: {
+  resolve: (x: Blob) => void;
+  reject: () => void;
+}[] = [];
+export function takeScreenshot(): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    screenshotCallbacks.push({ resolve, reject });
+  });
+}
+
+export function takeScreenshotAndOpen() {
+  takeScreenshot().then((blob) => {
+    let url = URL.createObjectURL(blob);
+    window.open(url);
+    // Don't revoke the URL or the user can't download it.
+  });
 }
 
 export const expandedView: Ref<boolean> = ref(false);
@@ -126,3 +147,25 @@ export const animationDuration: Ref<number> = ref(3);
 export const devMode: Ref<boolean> = ref(false);
 
 export const fillingMethod: Ref<FillingMethod> = ref(FillingMethod.Binary);
+
+export const renderingAll: Ref<boolean> = ref(false);
+export async function renderAll() {
+  renderingAll.value = false;
+  camera.reset();
+  let zipWriter: zip.ZipWriter<Blob> | null = new zip.ZipWriter(
+    new zip.BlobWriter("application/zip"),
+    { keepOrder: false },
+  );
+  for (let id of database.ids()) {
+    polytwisterID.value = id;
+    const blob: Blob = await takeScreenshot();
+    await zipWriter.add(
+      id.replace(/\//g, "s") + ".png",
+      new zip.BlobReader(blob),
+    );
+  }
+  const url = URL.createObjectURL(await zipWriter.close());
+  window.open(url);
+  zipWriter = null;
+  renderingAll.value = false;
+}

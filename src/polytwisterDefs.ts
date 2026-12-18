@@ -85,6 +85,10 @@ export class PolytwisterDatabase {
     this.defs = specs.map((spec) => new PolytwisterDef(spec));
   }
 
+  ids(): string[] {
+    return this.defs.map((def) => def.id());
+  }
+
   has(id: string): boolean {
     return this.findIndexByID(id) !== -1;
   }

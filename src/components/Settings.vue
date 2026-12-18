@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { Theme, theme, animationDuration, devMode } from "@/globalState";
+import {
+  Theme,
+  theme,
+  animationDuration,
+  devMode,
+  renderAll,
+} from "@/globalState";
 import Button from "./Button.vue";
 
 defineEmits<{
@@ -47,6 +53,10 @@ defineEmits<{
     <div class="my-5 flex gap-2">
       <input type="checkbox" id="dev-mode" v-model="devMode" />
       <label for="dev-mode"> Enable development features </label>
+    </div>
+
+    <div class="my-5 flex gap-2" v-if="devMode">
+      <Button @click="renderAll" text="Render all" />
     </div>
 
     <Button icon="check" text="Done" close-modal="settings-modal" />

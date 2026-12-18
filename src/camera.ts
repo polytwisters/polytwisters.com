@@ -7,7 +7,7 @@
 import { ref, computed } from "vue";
 import { fromSpherical, clamp } from "./mathUtils";
 
-const FOCAL_LENGTH = 3.0;
+const FOCAL_LENGTH = 5.0;
 
 // There seem to be two basic types of mouse-controlled cameras, the kind typical of video games and
 // the kind used in 3D modeling software. In video games there is always a sense of "up" and you
@@ -23,7 +23,7 @@ export const distance = ref(0);
 
 export function reset() {
   azimuth.value = Math.PI * 0.2;
-  elevation.value = Math.PI * 0.1;
+  elevation.value = 15 * (Math.PI / 180);
 
   // If a unit ball is centered on the origin, this default distance places the camera so that the
   // perspective projection of the unit ball is the circle inscribed in the camera's screen space.

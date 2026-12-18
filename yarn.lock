@@ -1205,6 +1205,11 @@
   resolved "https://registry.npmjs.org/@webgpu/types/-/types-0.1.60.tgz"
   integrity sha512-8B/tdfRFKdrnejqmvq95ogp8tf52oZ51p3f4QD5m5Paey/qlX4Rhhy5Y8tgFMi7Ms70HzcMMw3EQjH/jdhTwlA==
 
+"@zip.js/zip.js@^2.27.0":
+  version "2.27.0"
+  resolved "https://registry.npmjs.org/@zip.js/zip.js/-/zip.js-2.27.0.tgz"
+  integrity sha512-l+MBRJNN6a4wt2sVc/8Hl9kh/RqI2N9XZ1YxjB9o9OoJR8dTQpLITZrxYWfBe3cTYAIPhhe7rGLtcv/0A02LPg==
+
 acorn@^8.14.0:
   version "8.15.0"
   resolved "https://registry.npmjs.org/acorn/-/acorn-8.15.0.tgz"

@@ -8,7 +8,7 @@ import { FillingMethod } from "@/twisterFilling";
 
 const fillingMethod = globalState.fillingMethod;
 
-const takeScreenshot = globalState.takeScreenshot;
+const takeScreenshotAndOpen = globalState.takeScreenshotAndOpen;
 const canvasSize = globalState.canvasSize;
 
 const canvasHeights = [240, 360, 480, 720, 1080, 2160];
@@ -63,7 +63,7 @@ const exitExpandedView = globalState.exitExpandedView;
         </option>
       </select>
       <Button
-        @click="takeScreenshot"
+        @click="takeScreenshotAndOpen"
         material
         icon="photo_camera"
         text="Screenshot"
