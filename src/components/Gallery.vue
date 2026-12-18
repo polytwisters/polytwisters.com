@@ -32,9 +32,10 @@ onMounted(() => {
     <li
       ref="row-elements"
       v-for="entry in entries"
+      :data-active="entry.id === globalState.polytwisterID.value"
       :data-id="entry.id"
       @click="globalState.navigateTo(entry.id)"
-      class="w-40 h-50 flex flex-col align-middle text-center justify-center gap-2 my-round p-2 cursor-pointer"
+      class="entry w-40 h-50 flex flex-col align-middle text-center justify-center gap-2 my-round p-2 cursor-pointer hover:brightness-110"
     >
       <img :src="`/gallery-thumbnails/${entry.fileName}.png`" />
       <h2>{{ entry.symbolString }}</h2>
@@ -44,4 +45,8 @@ onMounted(() => {
 
 <style scoped>
 @import "@/style.css";
+
+.entry[data-active="true"] {
+  @apply bg-(--color-primary);
+}
 </style>

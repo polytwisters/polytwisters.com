@@ -13,6 +13,8 @@ import MainViewerControls from "@/components/MainViewerControls.vue";
 import TwisterCrossSections from "@/components/TwisterCrossSections.vue";
 import InfoBox from "@/components/InfoBox.vue";
 
+const devMode = globalState.devMode;
+
 watch(
   globalState.theme,
   (newValue) => {
@@ -62,6 +64,7 @@ const expandedView = globalState.expandedView;
         <nav>
           <ul class="flex flex-row font-ui">
             <li
+              v-if="devMode"
               :class="{ active: tab === Tab.Gallery, 'cursor-pointer': true }"
               @click="setTab(Tab.Gallery)"
             >
