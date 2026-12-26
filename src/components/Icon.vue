@@ -13,6 +13,9 @@ import iconHome from "@/assets/icons/home.png";
 import iconPlay from "@/assets/icons/play.png";
 import iconClose from "@/assets/icons/close.png";
 import iconCheck from "@/assets/icons/check.png";
+import iconGrid from "@/assets/icons/grid.png";
+import iconList from "@/assets/icons/list.png";
+import iconStar from "@/assets/icons/star.png";
 
 const map = new Map();
 map.set("home", iconHome);
@@ -30,6 +33,9 @@ map.set("pause", iconPause);
 map.set("repeat", iconCamera);
 map.set("close", iconClose);
 map.set("check", iconCheck);
+map.set("grid_view", iconGrid);
+map.set("list", iconList);
+map.set("star", iconStar);
 
 defineEmits<{ (e: "click"): void }>();
 const props = defineProps<{
@@ -43,7 +49,7 @@ const iconSource = map.get(props.icon ?? "stop");
   <div class="material inline-block! oldschool:hidden!">
     {{ icon }}
   </div>
-  <div class="hidden oldschool:inline size-fit">
+  <div class="hidden oldschool:block size-fit">
     <img :src="iconSource" class="block" />
   </div>
 </template>

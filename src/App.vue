@@ -12,6 +12,7 @@ import TopBar from "@/components/TopBar.vue";
 import MainViewerControls from "@/components/MainViewerControls.vue";
 import TwisterCrossSections from "@/components/TwisterCrossSections.vue";
 import InfoBox from "@/components/InfoBox.vue";
+import Icon from "./components/Icon.vue";
 
 const devMode = globalState.devMode;
 
@@ -64,26 +65,28 @@ const expandedView = globalState.expandedView;
         <nav>
           <ul class="flex flex-row font-ui">
             <li
-              v-if="devMode"
-              :class="{ active: tab === Tab.Gallery, 'cursor-pointer': true }"
+              :class="{ active: tab === Tab.Gallery, tab: true }"
               @click="setTab(Tab.Gallery)"
             >
-              Gallery
+              <Icon icon="grid_view" />
+              <span>Gallery</span>
             </li>
             <li
               :class="{
                 active: tab === Tab.Navigation,
-                'cursor-pointer': true,
+                tab: true,
               }"
               @click="setTab(Tab.Navigation)"
             >
-              List
+              <Icon icon="list" />
+              <span>List</span>
             </li>
             <li
-              :class="{ active: tab === Tab.Twisters, 'cursor-pointer': true }"
+              :class="{ active: tab === Tab.Twisters, tab: true }"
               @click="setTab(Tab.Twisters)"
             >
-              Twisters
+              <Icon icon="star" />
+              <span>Twisters</span>
             </li>
           </ul>
         </nav>
@@ -102,3 +105,15 @@ const expandedView = globalState.expandedView;
     </div>
   </div>
 </template>
+
+<style>
+@import "@/style.css";
+
+.tab {
+  @apply cursor-pointer flex flex-row items-center gap-1 p-1 bg-(--color-primary);
+}
+
+.tab.active {
+  @apply bg-(--color-active);
+}
+</style>
