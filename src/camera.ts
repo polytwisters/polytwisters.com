@@ -5,6 +5,7 @@
  */
 
 import { ref, computed } from "vue";
+import { freezable } from "@/globalState";
 import { fromSpherical, clamp } from "./mathUtils";
 
 const FOCAL_LENGTH = 5.0;
@@ -17,9 +18,9 @@ const FOCAL_LENGTH = 5.0;
 // I have opted to use the video game approach for now for these reasons.
 
 // Both angles in radians.
-export const azimuth = ref(0);
-export const elevation = ref(0);
-export const distance = ref(0);
+export const azimuth = freezable(0);
+export const elevation = freezable(0);
+export const distance = freezable(0);
 
 export function reset() {
   azimuth.value = Math.PI * 0.2;
@@ -69,4 +70,4 @@ export const y = computed(() =>
 );
 // The three vectors above are also passed into Axes.
 
-export const focalLength = ref(FOCAL_LENGTH);
+export const focalLength = freezable(FOCAL_LENGTH);

@@ -5,10 +5,10 @@ import * as cameraControls from "@/cameraControls";
 import Button from "@/components/Button.vue";
 import SmallNavigation from "./SmallNavigation.vue";
 import { FillingMethod } from "@/twisterFilling";
+import { takeScreenshotAndOpen } from "@/screenshot";
 
 const fillingMethod = globalState.fillingMethod;
 
-const takeScreenshotAndOpen = globalState.takeScreenshotAndOpen;
 const canvasSize = globalState.canvasSize;
 
 const canvasHeights = [240, 360, 480, 720, 1080, 2160];

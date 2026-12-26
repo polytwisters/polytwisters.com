@@ -4,11 +4,26 @@ import { Polytwister } from "./polytwisters";
 import { PolytwisterSymbol } from "./symbol";
 import { database } from "./polytwisterDefs";
 import { FillingMethod } from "./twisterFilling";
-import * as camera from "@/camera";
-import * as zip from "@zip.js/zip.js";
 
 const DEFAULT_POLYTWISTER_ID: string = "5/3.3/2.3";
 const UNIFORM: string = "uniform=";
+
+export const freeze: Ref<boolean> = ref(false);
+
+export function freezable<T>(initialValue: T): Ref<T> {
+  let innerRef = ref(initialValue);
+  return computed({
+    get() {
+      return innerRef.value;
+    },
+    set(newValue) {
+      if (freeze.value) {
+        return;
+      }
+      innerRef.value = newValue;
+    },
+  });
+}
 
 function parseHash(hash: string): string | null {
   if (hash[0] !== "#") {
@@ -38,7 +53,7 @@ function getInitialPolytwisterID(): string {
   return DEFAULT_POLYTWISTER_ID;
 }
 
-export const polytwisterID = ref(getInitialPolytwisterID());
+export const polytwisterID = freezable(getInitialPolytwisterID());
 export const polytwisterDef = computed(() => {
   const result = database.findByID(polytwisterID.value);
   if (result === undefined) {
@@ -59,20 +74,23 @@ watch(polytwisterID, (value) => {
 });
 
 export function next() {
-  if (renderingAll.value) {
+  if (freeze.value) {
     return;
   }
   polytwisterID.value = database.getNextPolytwister(polytwisterID.value);
 }
 
 export function previous() {
-  if (renderingAll.value) {
+  if (freeze.value) {
     return;
   }
   polytwisterID.value = database.getPreviousPolytwister(polytwisterID.value);
 }
 
 export function navigateTo(id: string) {
+  if (freeze.value) {
+    return;
+  }
   if (database.has(id)) {
     polytwisterID.value = id;
   }
@@ -81,6 +99,9 @@ export function navigateTo(id: string) {
 const randomHistory: string[] = [];
 
 export function random() {
+  if (freeze.value) {
+    return;
+  }
   if (randomHistory.length > 10) {
     randomHistory.shift();
   }
@@ -94,29 +115,11 @@ export function random() {
   }
 }
 
-export const canvasSize: Ref<number> = ref(480);
+export const canvasSize: Ref<number> = freezable(480);
 
 // At initialization -- and only at initialization! -- there's a little offset so the user can see
 // the twisty nature a bit better.
-export const crossSectionW: Ref<number> = ref(0.02);
-
-export const screenshotCallbacks: {
-  resolve: (x: Blob) => void;
-  reject: () => void;
-}[] = [];
-export function takeScreenshot(): Promise<Blob> {
-  return new Promise((resolve, reject) => {
-    screenshotCallbacks.push({ resolve, reject });
-  });
-}
-
-export function takeScreenshotAndOpen() {
-  takeScreenshot().then((blob) => {
-    let url = URL.createObjectURL(blob);
-    window.open(url);
-    // Don't revoke the URL or the user can't download it.
-  });
-}
+export const crossSectionW: Ref<number> = freezable(0.02);
 
 export const expandedView: Ref<boolean> = ref(false);
 export function expandView() {
@@ -143,30 +146,11 @@ export enum Theme {
 }
 
 // Settings.
-export const theme: Ref<Theme> = ref(Theme.Dark);
+export const theme: Ref<Theme> = freezable(Theme.Dark);
 export const animationDuration: Ref<number> = ref(3);
 export const devMode: Ref<boolean> = ref(false);
 
-export const fillingMethod: Ref<FillingMethod> = ref(FillingMethod.Binary);
-
-export const renderingAll: Ref<boolean> = ref(false);
-export async function renderAll() {
-  renderingAll.value = false;
-  camera.reset();
-  let zipWriter: zip.ZipWriter<Blob> | null = new zip.ZipWriter(
-    new zip.BlobWriter("application/zip"),
-    { keepOrder: false },
-  );
-  for (let id of database.ids()) {
-    polytwisterID.value = id;
-    const blob: Blob = await takeScreenshot();
-    await zipWriter.add(
-      id.replace(/\//g, "s") + ".png",
-      new zip.BlobReader(blob),
-    );
-  }
-  const url = URL.createObjectURL(await zipWriter.close());
-  window.open(url);
-  zipWriter = null;
-  renderingAll.value = false;
-}
+export const fillingMethod: Ref<FillingMethod> = freezable(
+  FillingMethod.Binary,
+);
+export const animationNumFrames = ref(100);

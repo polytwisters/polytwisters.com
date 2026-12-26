@@ -23,6 +23,7 @@ import * as THREE from "three";
 import { WebGL } from "three/examples/jsm/Addons.js";
 import { Vector3 } from "three";
 import { encodeRegionMode, type Region } from "@/twisterFilling";
+import { screenshotCallbacks } from "@/screenshot";
 
 // Copy some imports to global namespace so they can be used in template.
 const canvasSize = globalState.canvasSize;
@@ -384,21 +385,21 @@ onMounted(() => {
       renderer.render(scene, threeCamera);
     }
 
-    if (globalState.screenshotCallbacks.length !== 0) {
+    if (screenshotCallbacks.length !== 0) {
       renderer.domElement.toBlob((blob) => {
         if (!blob) {
-          for (let { reject } of globalState.screenshotCallbacks) {
+          for (let { reject } of screenshotCallbacks) {
             reject();
           }
           return;
         } else {
-          for (let { resolve } of globalState.screenshotCallbacks) {
+          for (let { resolve } of screenshotCallbacks) {
             console.log();
             resolve(blob);
           }
         }
-        while (globalState.screenshotCallbacks.length !== 0) {
-          globalState.screenshotCallbacks.pop();
+        while (screenshotCallbacks.length !== 0) {
+          screenshotCallbacks.pop();
         }
       });
     }

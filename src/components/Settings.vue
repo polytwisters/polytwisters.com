@@ -1,11 +1,6 @@
 <script setup lang="ts">
-import {
-  Theme,
-  theme,
-  animationDuration,
-  devMode,
-  renderAll,
-} from "@/globalState";
+import { Theme, theme, animationDuration, devMode } from "@/globalState";
+import { renderAll, renderAnimation } from "@/screenshot";
 import Button from "./Button.vue";
 
 defineEmits<{
@@ -56,7 +51,8 @@ defineEmits<{
     </div>
 
     <div class="my-5 flex gap-2" v-if="devMode">
-      <Button @click="renderAll" text="Render all" />
+      <Button @click="renderAnimation" text="Render animation" />
+      <Button @click="renderAll" text="Render thumbnails" />
     </div>
 
     <Button icon="check" text="Done" close-modal="settings-modal" />
