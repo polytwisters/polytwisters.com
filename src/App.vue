@@ -14,8 +14,6 @@ import TwisterCrossSections from "@/components/TwisterCrossSections.vue";
 import InfoBox from "@/components/InfoBox.vue";
 import Icon from "./components/Icon.vue";
 
-const devMode = globalState.devMode;
-
 watch(
   globalState.theme,
   (newValue) => {

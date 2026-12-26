@@ -4,7 +4,7 @@
  * would be adopting a state-management library like Pinia.
  */
 
-import { ref, computed } from "vue";
+import { computed } from "vue";
 import { freezable } from "@/globalState";
 import { fromSpherical, clamp } from "./mathUtils";
 
