@@ -37,7 +37,7 @@ onMounted(() => {
       class="entry"
     >
       <img :src="`/gallery-thumbnails/${entry.fileName}.png`" />
-      <h2>{{ entry.symbolString }}</h2>
+      <h2 class="name">{{ entry.symbolString }}</h2>
     </li>
   </ul>
 </template>
@@ -50,10 +50,23 @@ onMounted(() => {
 
   @variant oldschool {
     @apply gap-0;
+    border: 3px #eee inset;
+  }
+}
+
+.entry:not([data-active="true"]) .name {
+  @variant oldschool {
+    @apply text-(--color-link) underline;
   }
 }
 
 .entry[data-active="true"] {
   @apply bg-(--color-primary);
+
+  @variant oldschool {
+    .name {
+      @apply font-bold;
+    }
+  }
 }
 </style>
