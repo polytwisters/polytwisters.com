@@ -98,7 +98,7 @@ const linesSorted = computed(() => [...lines.value].sort(sortKey));
         dominant-baseline="middle"
         font-family="sans-serif"
         font-size="50%"
-        fill="white"
+        fill="var(--color-text)"
       >
         {{ line.name }}
       </text>

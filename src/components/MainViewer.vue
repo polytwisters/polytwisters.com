@@ -17,7 +17,7 @@ import fragmentShaderTemplate from "@/shader.glsl?raw";
 import * as camera from "@/camera";
 import * as cameraControls from "@/cameraControls";
 
-import Axes from "@/Axes.vue";
+import Axes from "./Axes.vue";
 
 import * as THREE from "three";
 import { WebGL } from "three/examples/jsm/Addons.js";
