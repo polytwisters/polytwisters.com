@@ -6,16 +6,16 @@ import { database } from "@/polytwisterDefs";
 const entries = database.defs.map((def) => def.asFields());
 
 const rowElementsRef = useTemplateRef("row-elements");
-const outerRef = useTemplateRef("outer");
 
 onMounted(() => {
   watch(
     globalState.polytwisterID,
     (id) => {
-      const outer = outerRef.value!;
       for (let element of rowElementsRef.value!) {
         if (element.dataset.id === id) {
-          outer.scrollTop = element.offsetTop - outer.clientHeight / 2;
+          element.scrollIntoView({
+            block: "center",
+          });
         }
       }
     },
@@ -26,8 +26,7 @@ onMounted(() => {
 
 <template>
   <ul
-    class="overflow-y-scroll scroll-auto h-full flex flex-wrap gap-5 p-5 justify-center"
-    ref="outer"
+    class="overflow-y-scroll scroll-auto h-full flex flex-wrap modern:gap-5 p-5 justify-center"
   >
     <li
       ref="row-elements"
@@ -35,7 +34,7 @@ onMounted(() => {
       :data-active="entry.id === globalState.polytwisterID.value"
       :data-id="entry.id"
       @click="globalState.navigateTo(entry.id)"
-      class="entry w-40 h-50 flex flex-col align-middle text-center justify-center gap-2 my-round p-2 cursor-pointer hover:brightness-110"
+      class="entry"
     >
       <img :src="`/gallery-thumbnails/${entry.fileName}.png`" />
       <h2>{{ entry.symbolString }}</h2>
@@ -45,6 +44,14 @@ onMounted(() => {
 
 <style scoped>
 @import "@/style.css";
+
+.entry {
+  @apply w-40 h-50 flex flex-col align-middle text-center justify-center gap-2 my-round p-2 cursor-pointer hover:brightness-110;
+
+  @variant oldschool {
+    @apply gap-0;
+  }
+}
 
 .entry[data-active="true"] {
   @apply bg-(--color-primary);
